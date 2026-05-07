@@ -3,15 +3,21 @@
 import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { FiGithub, FiLinkedin, FiMail } from 'react-icons/fi'
+import { HiLocationMarker } from 'react-icons/hi'
 import { personal } from '@/data/portfolio'
 
 export default function Hero() {
   return (
     <section
-      id="about"
-      className="min-h-screen flex items-center pt-16 pb-20 px-6"
+      id="hero"
+      className="relative min-h-screen flex items-center pt-16 pb-20 px-6 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-br from-bg-primary via-bg-secondary/30 to-bg-primary" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-0 w-80 h-80 bg-accent/3 rounded-full blur-3xl" />
+
+      <div className="relative max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         {/* Left: Text */}
         <motion.div
           initial={{ opacity: 0, x: -50 }}
@@ -20,8 +26,15 @@ export default function Hero() {
           className="flex flex-col gap-6"
         >
           <div>
-            <h1 className="text-5xl md:text-6xl font-bold text-text-primary mb-3">
-              Hi, I&apos;m {personal.displayName} 👋
+            <h1 className="text-5xl md:text-6xl font-bold text-text-primary mb-3 leading-tight">
+              Hi, I&apos;m {personal.displayName}{' '}
+              <motion.span
+                className="inline-block"
+                animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
+                transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1 }}
+              >
+                👋
+              </motion.span>
             </h1>
             <p className="text-xl md:text-2xl text-accent font-semibold">
               {personal.title}
@@ -32,15 +45,27 @@ export default function Hero() {
             {personal.summary}
           </p>
 
+          {/* Info Tags */}
+          <div className="flex flex-wrap items-center gap-4 text-sm text-text-muted">
+            <span className="flex items-center gap-1.5">
+              <HiLocationMarker className="text-accent" size={16} />
+              {personal.location}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              {personal.availability}
+            </span>
+          </div>
+
           {/* Social Links */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 mt-2">
             <motion.a
               href={personal.github}
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="p-3 rounded-xl bg-bg-card border border-white/10 text-text-muted hover:text-accent hover:border-accent/50 transition-colors"
+              className="p-3 rounded-xl bg-bg-card border border-border-subtle text-text-muted hover:text-accent hover:border-accent/50 transition-all duration-300"
               aria-label="GitHub"
             >
               <FiGithub size={20} />
@@ -51,7 +76,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="p-3 rounded-xl bg-bg-card border border-white/10 text-text-muted hover:text-accent hover:border-accent/50 transition-colors"
+              className="p-3 rounded-xl bg-bg-card border border-border-subtle text-text-muted hover:text-accent hover:border-accent/50 transition-all duration-300"
               aria-label="LinkedIn"
             >
               <FiLinkedin size={20} />
@@ -60,31 +85,12 @@ export default function Hero() {
               href={`mailto:${personal.email}`}
               whileHover={{ scale: 1.1, y: -2 }}
               whileTap={{ scale: 0.95 }}
-              className="p-3 rounded-xl bg-bg-card border border-white/10 text-text-muted hover:text-accent hover:border-accent/50 transition-colors"
+              className="p-3 rounded-xl bg-bg-card border border-border-subtle text-text-muted hover:text-accent hover:border-accent/50 transition-all duration-300"
               aria-label="Email"
             >
               <FiMail size={20} />
             </motion.a>
-
-            <motion.a
-              href="#projects"
-              onClick={(e) => {
-                e.preventDefault()
-                document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })
-              }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.97 }}
-              className="ml-2 px-6 py-3 bg-accent text-bg-primary font-semibold rounded-xl text-sm hover:bg-accent/90 transition-colors"
-            >
-              View Projects
-            </motion.a>
           </div>
-
-          {/* Location */}
-          <p className="text-text-muted text-sm flex items-center gap-2">
-            <span className="text-accent">📍</span>
-            {personal.location}
-          </p>
         </motion.div>
 
         {/* Right: Photo */}
@@ -95,10 +101,10 @@ export default function Hero() {
           className="flex justify-center md:justify-end"
         >
           <div className="relative">
-            {/* Glow ring */}
-            <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-xl scale-105" />
+            {/* Glow effect */}
+            <div className="absolute inset-0 rounded-2xl bg-accent/15 blur-2xl scale-110" />
             {/* Photo frame */}
-            <div className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border-2 border-accent/50 ring-4 ring-accent/10">
+            <div className="relative w-72 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border-2 border-accent/40 ring-4 ring-accent/10 shadow-2xl shadow-accent/10">
               <Image
                 src="/avatar.jpg"
                 alt={personal.name}
@@ -106,6 +112,8 @@ export default function Hero() {
                 className="object-cover object-top"
                 priority
               />
+              {/* Subtle overlay gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-bg-primary/30 via-transparent to-transparent" />
             </div>
           </div>
         </motion.div>

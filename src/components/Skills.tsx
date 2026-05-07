@@ -7,8 +7,8 @@ import { skills } from '@/data/portfolio'
 
 function SkillIcon({ iconName, color }: { iconName: string; color: string }) {
   const IconComponent = (SiIcons as Record<string, React.ComponentType<{ size?: number; color?: string }>>)[iconName]
-  if (!IconComponent) return <FaRobot size={32} color={color} />
-  return <IconComponent size={32} color={color} />
+  if (!IconComponent) return <FaRobot size={36} color={color} />
+  return <IconComponent size={36} color={color} />
 }
 
 export default function Skills() {
@@ -21,27 +21,29 @@ export default function Skills() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="text-center mb-16"
         >
-          <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-2">Skills</p>
-          <h2 className="section-title">Curious about me?</h2>
-          <p className="section-subtitle">Here&apos;s what I work with:</p>
+          <h2 className="text-xl md:text-2xl font-bold text-text-primary">
+            The skills, tools and technologies I am really good at:
+          </h2>
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-4">
+        {/* Grid - matching template's wider grid with just icons + labels */}
+        <div className="grid grid-cols-4 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-x-8 gap-y-10 max-w-4xl mx-auto">
           {skills.map((skill, i) => (
             <motion.div
               key={skill.name}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              whileHover={{ y: -6, borderColor: '#00d4aa' }}
-              className="card-dark p-4 flex flex-col items-center justify-center gap-3 cursor-default"
+              transition={{ duration: 0.4, delay: i * 0.04 }}
+              whileHover={{ y: -6, scale: 1.08 }}
+              className="flex flex-col items-center justify-center gap-2 cursor-default group"
             >
-              <SkillIcon iconName={skill.iconName} color={skill.color} />
-              <span className="text-text-muted text-xs font-medium text-center leading-tight">
+              <div className="transition-all duration-300 group-hover:drop-shadow-[0_0_8px_rgba(0,212,170,0.4)]">
+                <SkillIcon iconName={skill.iconName} color={skill.color} />
+              </div>
+              <span className="text-text-muted text-[11px] font-medium text-center leading-tight group-hover:text-text-primary transition-colors">
                 {skill.name}
               </span>
             </motion.div>

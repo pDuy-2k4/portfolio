@@ -1,35 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FiMail, FiGithub, FiLinkedin } from 'react-icons/fi'
+import { FiMail, FiPhone, FiGithub, FiLinkedin } from 'react-icons/fi'
 import { personal } from '@/data/portfolio'
 
 export default function Contact() {
-  const contactItems = [
-    {
-      icon: FiMail,
-      label: 'Email',
-      value: personal.email,
-      href: `mailto:${personal.email}`,
-    },
-    {
-      icon: FiGithub,
-      label: 'GitHub',
-      value: 'PhamDuy204',
-      href: personal.github,
-    },
-    {
-      icon: FiLinkedin,
-      label: 'LinkedIn',
-      value: 'phamdinhanhduy',
-      href: personal.linkedin,
-    },
-  ]
-
   return (
-    <section id="contact" className="py-24 px-6 bg-bg-card/20">
+    <section id="contact" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
-        {/* Header */}
+        {/* Main CTA */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -37,40 +16,78 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <p className="text-accent text-sm font-semibold uppercase tracking-widest mb-2">Contact</p>
-          <h2 className="section-title">Want to connect?</h2>
-          <p className="section-subtitle">Reach out here</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-text-primary mb-4">
+            What&apos;s next? Feel free to reach out to me if you&apos;re looking for a developer, have a query, or simply want to connect.
+          </h2>
         </motion.div>
 
-        {/* Contact Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto mb-16">
-          {contactItems.map((item, i) => (
+        {/* Contact Info */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="flex flex-col items-center gap-6 mb-12"
+        >
+          {/* Email */}
+          <a
+            href={`mailto:${personal.email}`}
+            className="flex items-center gap-3 text-text-primary hover:text-accent transition-colors group"
+          >
+            <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg-primary transition-all duration-300">
+              <FiMail size={18} />
+            </div>
+            <span className="text-xl md:text-2xl font-semibold">{personal.email}</span>
+          </a>
+
+          {/* Phone */}
+          <a
+            href={`tel:${personal.phone.replace(/[^+\d]/g, '')}`}
+            className="flex items-center gap-3 text-text-primary hover:text-accent transition-colors group"
+          >
+            <div className="w-10 h-10 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg-primary transition-all duration-300">
+              <FiPhone size={18} />
+            </div>
+            <span className="text-xl md:text-2xl font-semibold">{personal.phone}</span>
+          </a>
+        </motion.div>
+
+        {/* "You may also find me on" */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.25 }}
+          className="text-center mb-8"
+        >
+          <p className="text-text-muted text-sm mb-4">
+            You may also find me on these platforms!
+          </p>
+          <div className="flex items-center justify-center gap-4">
             <motion.a
-              key={item.label}
-              href={item.href}
-              target={item.href.startsWith('mailto') ? undefined : '_blank'}
+              href={personal.github}
+              target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -4, borderColor: '#00d4aa' }}
-              className="card-dark p-6 flex flex-col items-center gap-4 text-center group"
+              whileHover={{ scale: 1.1, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="p-3 rounded-xl bg-bg-card border border-border-subtle text-text-muted hover:text-accent hover:border-accent/50 transition-all duration-300"
+              aria-label="GitHub"
             >
-              <div className="w-14 h-14 rounded-full bg-accent/10 border border-accent/30 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-bg-primary transition-colors duration-300">
-                <item.icon size={24} />
-              </div>
-              <div>
-                <p className="text-text-muted text-xs font-medium uppercase tracking-widest mb-1">
-                  {item.label}
-                </p>
-                <p className="text-text-primary text-sm font-medium group-hover:text-accent transition-colors">
-                  {item.value}
-                </p>
-              </div>
+              <FiGithub size={22} />
             </motion.a>
-          ))}
-        </div>
+            <motion.a
+              href={personal.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.1, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="p-3 rounded-xl bg-bg-card border border-border-subtle text-text-muted hover:text-accent hover:border-accent/50 transition-all duration-300"
+              aria-label="LinkedIn"
+            >
+              <FiLinkedin size={22} />
+            </motion.a>
+          </div>
+        </motion.div>
 
         {/* Footer */}
         <motion.div
@@ -78,15 +95,10 @@ export default function Contact() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="text-center border-t border-white/5 pt-8"
+          className="text-center border-t border-border-subtle pt-8 mt-16"
         >
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-text-muted text-sm mb-4">
-            <span>📧 {personal.email}</span>
-            <span className="hidden sm:block text-white/20">·</span>
-            <span>📱 {personal.phone}</span>
-          </div>
-          <p className="text-text-muted text-xs">
-            © {new Date().getFullYear()} {personal.name}. Built with Next.js & Tailwind CSS.
+          <p className="text-text-dim text-xs">
+            © {new Date().getFullYear()} | Designed and coded with ❤️ by {personal.name}
           </p>
         </motion.div>
       </div>

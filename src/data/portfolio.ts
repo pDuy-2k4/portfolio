@@ -6,6 +6,7 @@ export interface Skill {
 
 export interface ExperienceEntry {
   company: string
+  companyLogo?: string
   role: string
   period: string
   bullets: string[]
@@ -33,12 +34,17 @@ export const personal = {
   displayName: 'Duy',
   title: 'Fresher AI Engineer',
   summary:
-    'Fresh graduate Data Science student from UIT (VNU–HCM). Experienced in web scraping, machine learning, deep learning, and image processing. Fast learner with strong motivation to apply knowledge to real-world problems.',
+    "I'm a fresh graduate Data Science student from the University of Information Technology (VNU–HCM), with a focus on creating and occasionally designing exceptional digital experiences with AI, machine learning, and data engineering.",
+  detailedBio:
+    "I'm a passionate, self-proclaimed AI engineer who specializes in full-stack machine learning development. I am very enthusiastic about bringing the technical and visual aspects of digital products to life.\n\nI began my journey as a Data Science student in 2022, and since then, I'm continuously to grow and evolve as a developer, taking on new challenges and learning the latest technologies along the way. Now, after graduating from my academic journey, I'm building cutting-edge applications with PyTorch, FastAPI, LangChain and much more.\n\nI am always open to freelance or remote work, so feel free to reach out and say hello! I promise I don't bite 😄",
   email: 'phamdinhanhduy@gmail.com',
   phone: '(+84) 336-626-508',
   github: 'https://github.com/PhamDuy204',
+  github2: 'https://github.com/PDuy2k4',
   linkedin: 'https://linkedin.com/in/phamdinhanhduy',
-  location: 'Ho Chi Minh City, Vietnam',
+  location: 'District 12, Ho Chi Minh City',
+  dob: '18 Oct 2004',
+  availability: 'Available for new projects',
 }
 
 export const education: Education = {
@@ -49,6 +55,13 @@ export const education: Education = {
   period: 'Sep 2022 – Apr 2026',
   location: 'Ho Chi Minh City, Vietnam',
 }
+
+export const aboutBullets = [
+  'B.Sc. in Data Science',
+  'Avid learner',
+  'Aspiring AI Engineer',
+  'Full time problem solver',
+]
 
 export const skills: Skill[] = [
   { name: 'Python', iconName: 'SiPython', color: '#3776AB' },
@@ -62,7 +75,11 @@ export const skills: Skill[] = [
   { name: 'Scikit-learn', iconName: 'SiScikitlearn', color: '#F7931E' },
   { name: 'LangChain', iconName: 'SiLangchain', color: '#1C3C3C' },
   { name: 'Selenium', iconName: 'SiSelenium', color: '#43B02A' },
-  { name: 'Apache Airflow', iconName: 'SiApacheairflow', color: '#017CEE' },
+  { name: 'Airflow', iconName: 'SiApacheairflow', color: '#017CEE' },
+  { name: 'Pandas', iconName: 'SiPandas', color: '#150458' },
+  { name: 'Streamlit', iconName: 'SiStreamlit', color: '#FF4B4B' },
+  { name: 'Linux', iconName: 'SiLinux', color: '#FCC624' },
+  { name: 'MLflow', iconName: 'SiMlflow', color: '#0194E2' },
 ]
 
 export const experience: ExperienceEntry[] = [
@@ -93,49 +110,49 @@ export const projects: Project[] = [
   {
     title: 'Vehicle Re-Identification',
     description:
-      'Vision-based system for matching and tracking vehicles across multiple camera views. Integrates YOLO for detection, OSNet for feature extraction, and FAISS for efficient similarity search. Achieved Rank-1: 97.3%, Rank-5: 98.8%.',
+      'A vision-based system for matching and tracking the same vehicle across multiple camera views. The pipeline integrates YOLO for vehicle detection, OSNet for feature extraction and embedding, and FAISS for efficient similarity search to re-identify vehicles in large-scale datasets. Achieved Rank-1: 97.3%, Rank-5: 98.8%, Rank-10: 99.3%.',
     tech: ['YOLO', 'OSNet', 'FAISS', 'OpenCV', 'PyTorch'],
     githubUrl: 'https://github.com/PhamDuy204/vehicle-reid',
-    imageUrl: 'https://opengraph.githubassets.com/1/PhamDuy204/vehicle-reid',
+    imageUrl: '/projects/vehicle-reid.jpg',
   },
   {
     title: 'Vietnamese Face Recognition',
     description:
-      'Face recognition system using the VN-Celeb dataset. Implemented GhostFaceNet with ArcFace loss for robust embeddings and deployed via a Streamlit interface for real-time recognition.',
+      'Developed a Vietnamese face recognition system from scratch using the VN-Celeb dataset. Implemented a lightweight GhostFaceNet architecture and trained it with ArcFace loss for robust feature embedding. The system was optimized for efficient similarity search and deployed via a Streamlit interface for real-time recognition.',
     tech: ['MTCNN', 'FAISS', 'GhostFaceNet', 'Streamlit'],
     githubUrl: 'https://github.com/PhamDuy204/vietnamese-face-recognition',
-    imageUrl: 'https://opengraph.githubassets.com/1/PhamDuy204/vietnamese-face-recognition',
+    imageUrl: '/projects/face-recognition.jpg',
   },
   {
     title: 'STEM Question Answering',
     description:
-      'Fine-tuned LLaMA 3.2 Instruct with QLora for STEM multiple-choice QA covering Math, Physics, Chemistry, Biology, and CS. Accuracy improved from 63.4% to 85.42% after fine-tuning.',
+      'Fine-tuned LLaMA 3.2 Instruct model with QLora for STEM multiple-choice question answering covering Mathematics, Physics, Chemistry, Biology, Computer Science. Model accuracy improved from 63.4% before fine-tuning to 85.42% on the test set after fine-tuning.',
     tech: ['LangChain', 'LLaMA 3.2', 'vLLM', 'FastAPI', 'Streamlit'],
     githubUrl: 'https://github.com/PhamDuy204/stem-qa',
-    imageUrl: 'https://opengraph.githubassets.com/1/PhamDuy204/stem-qa',
+    imageUrl: '/projects/stem-qa.jpg',
   },
   {
     title: 'Job Recommendation System',
     description:
-      'Web platform that recommends job positions based on user resumes. Uses Pytesseract OCR for text extraction and K-means clustering to match jobs to relevant skills.',
+      'A web platform that recommends job positions based on users\' resumes. The system extracts information via Pytesseract OCR, processes text to identify key skills, and clusters similar job listings using K-means to suggest relevant opportunities.',
     tech: ['Pytesseract', 'K-means', 'Selenium', 'FastAPI', 'ReactJS'],
     githubUrl: 'https://github.com/PhamDuy204/job-recommendation',
-    imageUrl: 'https://opengraph.githubassets.com/1/PhamDuy204/job-recommendation',
+    imageUrl: '/projects/job-recommendation.jpg',
   },
   {
     title: 'Stock Price Prediction',
     description:
-      'ML workflow for forecasting stock prices using hybrid models (LGBM, GRU, Transformer Encoder). Achieved MAE of 4.6 on PNJ stock data.',
+      'A machine learning workflow for analyzing and forecasting stock prices. The process includes data preprocessing, feature extraction, and training hybrid models (LGBM, GRU, Transformer Encoder) to predict stock movements, achieving an MAE of 4.6 on PNJ stock data.',
     tech: ['LGBM', 'GRU', 'Transformer', 'Time Series'],
     githubUrl: 'https://github.com/PhamDuy204/stock-prediction',
-    imageUrl: 'https://opengraph.githubassets.com/1/PhamDuy204/stock-prediction',
+    imageUrl: '/projects/stock-prediction.jpg',
   },
   {
     title: 'Violence Detection',
     description:
-      'Real-time system that detects violent scenes in surveillance videos. Uses MobileNet for spatial features and LSTM for temporal motion pattern classification.',
+      'A real-time system that detects violent scenes in surveillance or online videos. The pipeline extracts frames, processes them with MobileNet for spatial features, and uses an LSTM to model temporal motion patterns for violence classification.',
     tech: ['PyTorch', 'OpenCV', 'MobileNet', 'LSTM'],
     githubUrl: 'https://github.com/PhamDuy204/violence-detection',
-    imageUrl: 'https://opengraph.githubassets.com/1/PhamDuy204/violence-detection',
+    imageUrl: '/projects/violence-detection.png',
   },
 ]
